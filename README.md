@@ -4,7 +4,15 @@
 
 让 Codex 一键接入 DeepSeek：选择模型、输入 API Key、点击连接。Flash 与 Pro 随时一键切换，不再手动修改配置文件。
 
-[下载 Mac（Apple Silicon）](https://github.com/codexhero8/codexhero/releases/download/v0.1.0-beta.1/codexhero-v0.1.0-beta.1-macos-arm64.dmg) · [下载 Mac（Intel）](https://github.com/codexhero8/codexhero/releases/download/v0.1.0-beta.1/codexhero-v0.1.0-beta.1-macos-x64.dmg) · [下载 Windows](https://github.com/codexhero8/codexhero/releases/download/v0.1.0-beta.1/codexhero-v0.1.0-beta.1-windows-x64-setup.exe) · [查看全部下载](https://github.com/codexhero8/codexhero/releases/tag/v0.1.0-beta.1)
+## 立即下载
+
+| 你的设备 | 下载 CodexHero |
+| --- | --- |
+| Mac（Apple Silicon：M1 / M2 / M3 / M4） | [立即下载 Mac 版](https://github.com/codexhero8/codexhero/releases/download/v0.1.0-beta.1/codexhero-v0.1.0-beta.1-macos-arm64.dmg) |
+| Mac（Intel 芯片） | [立即下载 Mac 版](https://github.com/codexhero8/codexhero/releases/download/v0.1.0-beta.1/codexhero-v0.1.0-beta.1-macos-x64.dmg) |
+| Windows 10 / 11 x64 | [立即下载 Windows 版](https://github.com/codexhero8/codexhero/releases/download/v0.1.0-beta.1/codexhero-v0.1.0-beta.1-windows-x64-setup.exe) |
+
+不知道该选哪个 Mac 版本？点击屏幕左上角苹果菜单 →“关于本机”，查看“芯片”或“处理器”。[查看全部下载与校验文件](https://github.com/codexhero8/codexhero/releases/tag/v0.1.0-beta.1)。
 
 ## 为什么用 CodexHero
 
@@ -40,7 +48,7 @@ pnpm test:e2e
 pnpm test:real-codex-config
 ```
 
-完整命令以根 `package.json` 为准。自动化能证明 helper 完整性、自检、回读、配置事务和 Codex 模型目录读取路径。macOS 本地/开源构建不以 Developer ID 作为功能门槛：用户通过系统“隐私与安全性”允许应用运行后，codexhero 仍以内容哈希、私有目录权限、防链接替换和自检保护 helper。真实 DeepSeek Key、真实 Codex 最小请求、Windows Credential Manager 和双平台安装包验收不能由模拟测试替代；Developer ID 签名与公证仍是免手动信任的正式分发要求。
+完整命令以根 `package.json` 为准。
 
 ## 安装
 
