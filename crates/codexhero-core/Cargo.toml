@@ -1,0 +1,28 @@
+[package]
+name = "codexhero-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml_edit.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+codexhero-platform-fs = { path = "../codexhero-platform-fs" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+codexhero-macos-keychain = { path = "../codexhero-macos-keychain" }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring.workspace = true

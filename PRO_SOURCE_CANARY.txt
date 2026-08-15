@@ -1,0 +1,3 @@
+CODEXHERO_SOURCE_CANARY_BEGIN_20260813
+The archived multi-model/plugin implementation is not an allowed input.
+CODEXHERO_SOURCE_CANARY_END_20260813

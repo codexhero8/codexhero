@@ -1,0 +1,125 @@
+name: quality-gates
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 10.15.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.23.2
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master
+        with:
+          toolchain: 1.96.0
+          components: clippy,rustfmt
+      - name: Initialize ephemeral security canary
+        shell: bash
+        run: |
+          canary="codexhero-ci-$(openssl rand -hex 24)"
+          echo "::add-mask::$canary"
+          echo "CODEXHERO_E2E_CANARY_KEY=$canary" >> "$GITHUB_ENV"
+          echo "CODEXHERO_CANARY_KEY=$canary" >> "$GITHUB_ENV"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Fetch locked Rust dependency sources for both supported platforms
+        run: cargo fetch --locked --target aarch64-apple-darwin --target x86_64-pc-windows-msvc
+      - name: Open-source source boundary
+        run: node scripts/check-source-release.mjs
+      - name: Static product-scope gate
+        run: node scripts/check-product-scope.mjs
+      - name: Five-command API gate
+        run: node scripts/check-command-surface.mjs
+      - name: Frontend tests
+        run: pnpm test
+      - name: Typecheck and static lint
+        run: pnpm lint
+      - name: Frontend build
+        run: pnpm build
+      - name: Third-party production license inventory
+        run: pnpm licenses:check
+      - name: Prepare host credential helper sidecar
+        run: node scripts/prepare-sidecar.mjs
+      - name: Rust workspace tests
+        run: cargo test --locked --workspace --all-targets
+      - name: Tauri MockRuntime backend IPC integration
+        run: pnpm test:tauri-mock-runtime
+      - name: Rust formatting
+        run: cargo fmt --all -- --check
+      - name: Rust strict Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Install Playwright browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser E2E
+        run: pnpm test:e2e
+      - name: Exact canary leak scan
+        id: leakscan
+        if: always()
+        run: node scripts/scan-key-leaks.mjs apps/desktop/dist target test-results playwright-report
+      - name: Ten-page visual capture and reviewed-source gate
+        run: pnpm test:visual:ci
+      - name: Upload non-gating raw pixel proxy
+        if: always()
+        continue-on-error: true
+        run: pnpm test:visual:pixel-proxy
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && steps.leakscan.outcome == 'success'
+        continue-on-error: true
+        with:
+          name: macos-test-evidence
+          path: |
+            test-results
+            playwright-report
+
+  unsigned-build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            artifact: macos-unsigned
+          - os: windows-2025
+            artifact: windows-unsigned
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 10.15.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.23.2
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master
+        with:
+          toolchain: 1.96.0
+          components: clippy,rustfmt
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare host credential helper sidecar
+        run: node scripts/prepare-sidecar.mjs
+      - name: Rust host tests
+        run: cargo test --locked --workspace --all-targets
+      - name: Rust strict Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Build unsigned Tauri package
+        run: pnpm tauri:build:ci
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        continue-on-error: true
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            target/release/bundle
+            apps/desktop/src-tauri/target/release/bundle

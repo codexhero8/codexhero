@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "codexhero",
+  "version": "0.1.0",
+  "identifier": "com.codexhero.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "codexhero",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 1080,
+        "minHeight": 720,
+        "resizable": true,
+        "decorations": false,
+        "fullscreen": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["dmg", "nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": ["binaries/codexhero-auth-helper"],
+    "licenseFile": "../../../LICENSE",
+    "resources": {
+      "../../../LICENSE": "legal/LICENSE",
+      "../../../THIRD_PARTY_LICENSES.md": "legal/THIRD_PARTY_LICENSES.md",
+      "../../../THIRD_PARTY_LICENSE_TEXTS.md": "legal/THIRD_PARTY_LICENSE_TEXTS.md",
+      "../../../THIRD_PARTY_NOTICES.md": "legal/THIRD_PARTY_NOTICES.md"
+    },
+    "category": "DeveloperTool",
+    "shortDescription": "一键将 DeepSeek 安全接入 Codex",
+    "longDescription": "codexhero 使用系统安全存储和可恢复配置事务，将 DeepSeek 官方 Responses 接口接入 Codex。",
+    "copyright": "Copyright © 2026 codexhero contributors",
+    "macOS": {
+      "minimumSystemVersion": "12.0"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

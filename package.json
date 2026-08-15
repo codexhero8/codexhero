@@ -1,0 +1,31 @@
+{
+  "name": "codexhero-deepseek-v2",
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @codexhero/desktop dev",
+    "build": "pnpm --filter @codexhero/desktop build",
+    "typecheck": "pnpm --filter @codexhero/desktop typecheck",
+    "lint": "pnpm typecheck && node scripts/check-product-scope.mjs && node scripts/check-command-surface.mjs",
+    "test": "pnpm test:unit && pnpm test:quality",
+    "test:unit": "pnpm --filter @codexhero/desktop test",
+    "test:quality": "node --test tests/quality/*.test.mjs",
+    "test:e2e": "playwright test --config=playwright.config.ts tests/e2e/deepseek-flow.spec.ts",
+    "test:tauri-mock-runtime": "node scripts/run-tauri-integration-e2e.mjs",
+    "test:real-codex-config": "cargo +stable test -p codexhero-core --test real_codex_config -- --ignored --nocapture",
+    "test:visual": "playwright test --config=playwright.config.ts tests/e2e/visual-states.spec.ts && node scripts/check-visual-verdict.mjs",
+    "test:visual:ci": "playwright test --config=playwright.config.ts tests/e2e/visual-states.spec.ts && node scripts/check-visual-verdict.mjs --source-lock-only",
+    "test:visual:pixel-proxy": "python3 scripts/score-visuals.py",
+    "test:security": "node scripts/run-security-gate.mjs",
+    "licenses:generate": "node scripts/generate-third-party-licenses.mjs",
+    "licenses:check": "node scripts/generate-third-party-licenses.mjs --check",
+    "test:watch": "pnpm --filter @codexhero/desktop test:watch",
+    "tauri:build": "node scripts/prepare-sidecar.mjs && pnpm --filter @codexhero/desktop tauri:build",
+    "tauri:build:ci": "node scripts/build-unsigned-ci.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

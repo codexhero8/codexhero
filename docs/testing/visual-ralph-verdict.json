@@ -1,0 +1,72 @@
+{
+  "method": "contract_adapted_perceptual_review",
+  "reviewedAt": "2026-08-15",
+  "recapturedAt": "2026-08-15T11:24:00+08:00",
+  "classification": "contract-adapted-high-fidelity",
+  "pixel1To1": false,
+  "threshold": 90,
+  "aggregate": 96.2,
+  "results": [
+    { "state": "01-model-key", "score": 96 },
+    { "state": "02-connect-progress", "score": 96 },
+    { "state": "03-connect-success", "score": 96 },
+    { "state": "04-connected-model-management", "score": 96 },
+    { "state": "04b-pending-pro", "score": 96 },
+    { "state": "06-restore-confirm", "score": 96 },
+    { "state": "07-restore-progress", "score": 96 },
+    { "state": "08-restore-success", "score": 96 },
+    { "state": "10-connection-status", "score": 96 },
+    { "state": "supplemental-error", "score": 97 },
+    { "state": "supplemental-codex-prerequisite", "score": 97 },
+    { "state": "supplemental-settings", "score": 96 },
+    { "state": "supplemental-open-codex-feedback", "score": 96 },
+    { "state": "13-startup-check", "score": 97 }
+  ],
+  "contractOverrides": [
+    "Initial API Key is empty and the primary action stays disabled until input is non-empty.",
+    "Flash is the default model; Pro is an explicit user selection, and both models remain visible without exposing endpoint or protocol controls.",
+    "Progress, success, connected, and connection-status states name the requested or verified model explicitly.",
+    "A model switch reuses the stored Key and must preserve the current model and Key when validation or apply fails.",
+    "Safe restore is a single click. Only managed external changes open one novice-facing confirmation; fields, values, paths, and partial-restore choices are never exposed.",
+    "Restore progress is driven by the four backend transaction stages: protect, restore, verify, and remove the DeepSeek credential.",
+    "Restore controls lock immediately while the transaction is running, preventing duplicate restore requests and announcing progress through aria-live.",
+    "All restore wording uses the current phrase: 恢复接入前配置.",
+    "Success and connected states distinguish verified configuration and launch evidence from unverified real model requests.",
+    "The sidebar contains only DeepSeek, connection status, and settings; other-provider and legacy product surfaces are excluded.",
+    "Local evidence refresh and real request confirmation stay distinct: 刷新本机状态 reads local evidence; 打开 Codex 发送测试消息 provides the real-request next step.",
+    "At the native 1280x820 window, the setup surface uses an 820px centered column with equal horizontal gutters and keeps model choice, Key entry, primary action, readiness, and trust evidence in the first viewport.",
+    "Generated reference softness, font rasterization, and platform chrome are not treated as product requirements; pixel 1:1 is not claimed."
+  ],
+  "reviewedFileSha256": {
+    "apps/desktop/src/App.tsx": "57cf7303982dd68a616e464660ff737c45717b54caf639bc3ce33c35f5be90c5",
+    "apps/desktop/src/api/mock.ts": "68919af4ed59b60c6db668654d2ec2725da43259ecb8655bb5731a79ff442513",
+    "apps/desktop/src/components/Sidebar.tsx": "631fc99d07670181460f00c5886b115f2551acae816e467db4191113317597bc",
+    "apps/desktop/src/components/SystemPages.tsx": "95bcfde1fb7ce9273c9e3c7cdc66fe153c89c70d557a963d074bbe52f55e3eb8",
+    "apps/desktop/src/components/Screens.tsx": "bb5193dfe09dfd7506fbd19bcc23ca5287bf5deed2ff44ea3ded143f31c3ce6c",
+    "apps/desktop/src/components/WindowChrome.tsx": "64fb540c3d2e7d1446f983825d64ca949a357177de5b5fe92da1b99a5279b894",
+    "apps/desktop/src/styles.css": "34784a1008deb497287998226c9f41e5bc7d841f0b23cf254495eb1d4cd665fc",
+    "tests/e2e/visual-states.spec.ts": "c6fe5ca6511cb85006e1fa746888ad8eae74638a6ef0a2e00f5bb8e6de18dbf7"
+  },
+  "reviewedScreenshotSha256": {
+    "test-results/visual/current/01-model-key.png": "0b439ebf0651ac839dbce8f9d388685b2ad08aa40fbd499f21a17330f195cf28",
+    "test-results/visual/current/02-connect-progress.png": "0d3fab8ee768a5e4325fa8837fc41d5b1ce543f22c0adfca7d601dba0fed7322",
+    "test-results/visual/current/03-connect-success.png": "f7d4cd76f376bded7d420cdd70abb170989d89cb7c4e1fcc2a1dbaa283ed4203",
+    "test-results/visual/current/04-connected-model-management.png": "b757ab314e330be68e362f116d6990599412cb3a924517194e5f1e595c952c10",
+    "test-results/visual/current/04b-pending-pro.png": "23047d0c16d0889a4eca620ed2d0749eb459fc33d9dab6c4e57646a253179657",
+    "test-results/visual/current/06-restore-confirm.png": "e23430b539ff827af1dfd7c8554a9f64ff325aee3b66c2e09321f7882e3b1664",
+    "test-results/visual/current/07-restore-progress.png": "98538e68cc1dbdb06ca464a18d1235e991514f4acb31ea4aca42b22d44929e66",
+    "test-results/visual/current/08-restore-success.png": "6709d4bfc7618b019231e9ab84a2d4fccdf5119f9ba41a27e94227166d9988d6",
+    "test-results/visual/current/10-connection-status.png": "47e81beb08761b38bdb6c7c91dec0da4517221ae9cc3f45c7d42dba41435cc6c",
+    "test-results/visual/current/supplemental-error.png": "cf82faec8f86db00e28215cbfe1dc811fb5dc815ca97669061bfc38c19ddffce",
+    "test-results/visual/current/supplemental-codex-prerequisite.png": "21641e467db7d3b33287627036b86bcafc41cc3c858224d782a2df442797ff6f",
+    "test-results/visual/current/supplemental-settings.png": "1f648ae8b4cf0d79bdec8f4824f569acac9c5a9bc489186ea9b6e42037574a42",
+    "test-results/visual/current/supplemental-open-codex-feedback.png": "e31ce7ea65ec5689e2c2a264a8c7330c04a1415ba22c50efa152d1397e9da6e0",
+    "test-results/visual/current/13-startup-check.png": "ca1dc7d95cc2eca96f1811ca9e533aa4a5a2b503399444be97c5ffcf500da9fd",
+    "test-results/visual/current/supplemental-default-native-balanced.png": "1c5d37c9191f95ac74f0fbc142adcc9a4040c667aca16cf985741c55740c837c"
+  },
+  "reviewedScreenshotSha256Alternates": {
+    "test-results/visual/current/02-connect-progress.png": [
+      "62268478a524eec83323389d75a7d919e8abdaeeb73d0a21d7b9bf5ae85b19c8"
+    ]
+  }
+}

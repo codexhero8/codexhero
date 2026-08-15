@@ -1,0 +1,10 @@
+[package]
+name = "codexhero-auth-helper"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+codexhero-core = { path = "../codexhero-core" }
+tokio.workspace = true
